@@ -1,7 +1,7 @@
 {
  "": {
-  "date": "2026-10-26",
-  "hash": "955ee1ffad23dfa377ce6d86961cbe2f02ff0216"
+  "date": "2026-11-04",
+  "hash": "687756941533512f008d545ba3e8cc12c5dd1de9"
  },
  "about/": {
   "date": "2026-10-26",
@@ -9,79 +9,79 @@
  },
  "catalog/": {
   "date": "2026-11-04",
-  "hash": "e84c504bf6a549b9c7ad0a877f98a3dd104e15e6"
+  "hash": "f495787501e8dca90971920865235b75581ddecc"
  },
  "catalog/aromaty-dlya-doma/": {
-  "date": "2026-10-26",
-  "hash": "69f6ce043b1a7427bdea1b19799a4959b5303104"
+  "date": "2026-11-04",
+  "hash": "f4aef80daf5dde56e882d94898439964a6a7d09b"
  },
  "catalog/dekor-dlya-doma/": {
-  "date": "2026-10-26",
-  "hash": "286ea89b576e19cdef6e01a39b9e72b0aa3fc018"
+  "date": "2026-11-04",
+  "hash": "3ffa2ec2bf1cbef0aed02ee8597d3d2170483198"
  },
  "catalog/deserty-i-frukty/": {
-  "date": "2026-10-26",
-  "hash": "1997638b5265daa312272c7f357c2f3c11e0b00b"
+  "date": "2026-11-04",
+  "hash": "86ffd98ba322aca9d285fd1934018bb852db55d5"
  },
  "catalog/formovye-svechi/": {
   "date": "2026-11-04",
-  "hash": "316b949b410206b0bf9cd58c4a6792756d97dc74"
+  "hash": "b3b8052492cddb7fe1f3652bb42d92776c68cc1f"
  },
  "catalog/interjernye-svechi/": {
-  "date": "2026-10-26",
-  "hash": "8fd135d5153f22eb91b19467fe43b4f8f53ba491"
+  "date": "2026-11-04",
+  "hash": "1c20768f60089243726a86d8452331a5c2242c69"
  },
  "catalog/kontejnernye-svechi/": {
-  "date": "2026-10-26",
-  "hash": "e1488e4d16d407a2c575d616fb2b0aaeb42e6e92"
+  "date": "2026-11-04",
+  "hash": "f1acbec422aa948d7cf4cc691749aefaa649afd8"
  },
  "catalog/osobye-povody/": {
   "date": "2026-11-04",
-  "hash": "24c16929ac78743c2c7022ed52a488579e079df0"
+  "hash": "24b400a9717c58c0f008630e0dfd21b771a61ff8"
  },
  "catalog/osobye-povody/14-fevralya/": {
   "date": "2026-11-04",
-  "hash": "1b69413289b81ca37c9629d11a9e3b41b6baab62"
+  "hash": "44c229ce983ca970b6da55dcdd90f9920dec49df"
  },
  "catalog/osobye-povody/8-marta/": {
   "date": "2026-11-04",
-  "hash": "7fbd91606888221d28fc36ee7300730d27248a82"
+  "hash": "b4826411aa4287fb84e15625cc3d9293129b23bc"
  },
  "catalog/osobye-povody/den-materi/": {
   "date": "2026-11-04",
-  "hash": "a6943287fb8a84adb912241e33593eba92b202e4"
+  "hash": "c2b9cbe7ddceda2753cb9988f195f51bb3fe6f85"
  },
  "catalog/osobye-povody/den-rozhdeniya/": {
   "date": "2026-11-04",
-  "hash": "ca7ffc0d8af2a44c346a0d70ec40a16d8c84ba9a"
+  "hash": "e5387a2d4d6775d92861fd4897dea10cf494d27c"
  },
  "catalog/osobye-povody/hellouin/": {
   "date": "2026-11-04",
-  "hash": "ef28ab5037ebd68691c6bf48b46c8286fb1c6369"
+  "hash": "f0f4626620771b52aaa15f11607040c2aee14ed7"
  },
  "catalog/osobye-povody/novyj-god/": {
   "date": "2026-11-04",
-  "hash": "3ce73a334ed0b7c578efcbb62479599b2084afbb"
+  "hash": "3a0131f6731409ed9963cf983818218adac06c14"
  },
  "catalog/osobye-povody/pasha/": {
   "date": "2026-11-04",
-  "hash": "48245cabdd702f27be9eae40c7a354f1ada6c5a9"
+  "hash": "d8b75410434ca376889f922920fa97b00da8149c"
  },
  "catalog/osobye-povody/podarok-uchitelyu/": {
   "date": "2026-11-04",
-  "hash": "86427771000a815d57a1b036b5796ece015502f7"
+  "hash": "ce9d612a6707dbf33338c80c3d45f96dc036f46c"
  },
  "catalog/podarochnye-nabory/": {
-  "date": "2026-10-26",
-  "hash": "7f1bc71573511172c3240c79d2b495289283fee4"
+  "date": "2026-11-04",
+  "hash": "5d113cdcf7e0d840f5f260f00decfa9ac71efb68"
  },
  "catalog/rasprodazha/": {
-  "date": "2026-10-26",
-  "hash": "1fded650b7ccd2cd04a6ead36a31f8c3ed92d846"
+  "date": "2026-11-04",
+  "hash": "42a2c3bcff03edf8ea3ad977a853837f5d95d208"
  },
  "catalog/svechi-v-kashpo/": {
-  "date": "2026-10-26",
-  "hash": "8bb0cc96fd6df1bde8cad9c4eca9670f8c3cdf7e"
+  "date": "2026-11-04",
+  "hash": "1953a7427e8296b06b8aeb28b123bdafff635035"
  },
  "corporate/": {
   "date": "2026-10-26",
@@ -366,6 +366,10 @@
  "products/shalfei/": {
   "date": "2026-10-26",
   "hash": "1b7239299350bd4d615b53062905ff4cc157fd9a"
+ },
+ "products/shishka/": {
+  "date": "2026-11-04",
+  "hash": "a65f6ec545903e0f6a66e5aa1fbb6cce310b635b"
  },
  "products/sobachka/": {
   "date": "2026-10-26",

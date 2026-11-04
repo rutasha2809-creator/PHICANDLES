@@ -222,7 +222,7 @@ function declension(number, forms) {
 }
 
 function cardThumb(src) {
-  return String(src || '').replace(/(assets\/img\/products\/)([^\/]+?)\.jpe?g$/i, '$1thumbs/$2.jpg');
+  return String(src || '').replace(/(assets\/img\/products\/)([^\/]+?)\.jpe?g$/i, '$1thumbs/$2.webp');
 }
 
 function cardImgTag(src, alt, cls, extra, placeholder) {
@@ -238,7 +238,7 @@ function renderProductCard(product, categoryName = '', opts = {}) {
   const ratingBlock = '';
   const featuredBadge = product.featured ? '<span class="badge">Хит</span>' : '';
   const categoryBadge = categoryName ? `<span class="badge">${categoryName}</span>` : '';
-  const gallery = getProductGalleryImages(product);
+  const gallery = getProductGalleryImages(product).map((g) => (rp !== './' ? g.replace(/^\.\//, rp) : g));
   const hasGallery = gallery.length > 1;
   const placeholder = `${rp}assets/img/image-placeholder.svg`;
   const altText = product.imageAlt || product.name;

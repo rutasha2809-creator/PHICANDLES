@@ -73,7 +73,7 @@ def png_to_jpg(path: Path) -> Path | None:
 
 
 THUMB_RE = re.compile(r'^assets/img/products/([^/]+)\.jpe?g$', re.I)
-THUMB_BOX = (640, 853)
+THUMB_BOX = (480, 640)
 
 
 def thumb_rel(rel: str) -> str:
@@ -83,7 +83,7 @@ def thumb_rel(rel: str) -> str:
     src = ROOT / rel
     if not m or not src.exists():
         return rel
-    out_rel = f'assets/img/products/thumbs/{m.group(1)}.jpg'
+    out_rel = f'assets/img/products/thumbs/{m.group(1)}.webp'
     out = ROOT / out_rel
     try:
         if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
@@ -91,7 +91,7 @@ def thumb_rel(rel: str) -> str:
             with Image.open(src) as im:
                 im = ImageOps.exif_transpose(im).convert('RGB')
                 im.thumbnail(THUMB_BOX, Image.LANCZOS)
-                im.save(out, 'JPEG', quality=78, optimize=True, progressive=True)
+                im.save(out, 'WEBP', quality=72, method=6)
         return out_rel
     except Exception:
         return rel
