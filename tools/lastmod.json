@@ -1,83 +1,87 @@
 {
  "": {
   "date": "2026-10-26",
-  "hash": "9c288138ec5992e141a181d7616f5cd538475ef0"
+  "hash": "955ee1ffad23dfa377ce6d86961cbe2f02ff0216"
  },
  "about/": {
   "date": "2026-10-26",
   "hash": "8c3d2cb644d23fe3d7c097c34a157eb08b79e318"
  },
  "catalog/": {
-  "date": "2026-10-26",
-  "hash": "7e187a55a58297caa4f6828e72f02363f8606859"
+  "date": "2026-11-04",
+  "hash": "e84c504bf6a549b9c7ad0a877f98a3dd104e15e6"
  },
  "catalog/aromaty-dlya-doma/": {
   "date": "2026-10-26",
-  "hash": "e83049573bbf60caa6149af70bd34e47e6474435"
+  "hash": "69f6ce043b1a7427bdea1b19799a4959b5303104"
  },
  "catalog/dekor-dlya-doma/": {
   "date": "2026-10-26",
-  "hash": "b0e4eb5b6b7acde3591857f3f25f85033e70bc0e"
+  "hash": "286ea89b576e19cdef6e01a39b9e72b0aa3fc018"
  },
  "catalog/deserty-i-frukty/": {
   "date": "2026-10-26",
-  "hash": "ef4054f64bc83c0fae1329aaa2578dbe5374c0ab"
+  "hash": "1997638b5265daa312272c7f357c2f3c11e0b00b"
  },
  "catalog/formovye-svechi/": {
-  "date": "2026-10-26",
-  "hash": "e47285730a8d9a74d55d88bef3938e5c78fddc92"
+  "date": "2026-11-04",
+  "hash": "316b949b410206b0bf9cd58c4a6792756d97dc74"
  },
  "catalog/interjernye-svechi/": {
   "date": "2026-10-26",
-  "hash": "98df5a7fff0343c7fd2bd3f8025149f703459c08"
+  "hash": "8fd135d5153f22eb91b19467fe43b4f8f53ba491"
  },
  "catalog/kontejnernye-svechi/": {
   "date": "2026-10-26",
-  "hash": "8eaac6def0585a4b280e6af07a94fffc9bc63a9a"
+  "hash": "e1488e4d16d407a2c575d616fb2b0aaeb42e6e92"
  },
  "catalog/osobye-povody/": {
-  "date": "2026-10-26",
-  "hash": "264f398d563f198da1b3d658f23237a291de19de"
+  "date": "2026-11-04",
+  "hash": "24c16929ac78743c2c7022ed52a488579e079df0"
  },
  "catalog/osobye-povody/14-fevralya/": {
-  "date": "2026-10-26",
-  "hash": "6022f52b9ba4253ed1657eaae81e1567549efe5d"
+  "date": "2026-11-04",
+  "hash": "1b69413289b81ca37c9629d11a9e3b41b6baab62"
  },
  "catalog/osobye-povody/8-marta/": {
-  "date": "2026-10-26",
-  "hash": "b80d73eae09504d493d80686ae93e3424210eff5"
+  "date": "2026-11-04",
+  "hash": "7fbd91606888221d28fc36ee7300730d27248a82"
  },
  "catalog/osobye-povody/den-materi/": {
-  "date": "2026-10-26",
-  "hash": "cbe0f756a7d7b11056cb7c558bc23b703d8e3cec"
+  "date": "2026-11-04",
+  "hash": "a6943287fb8a84adb912241e33593eba92b202e4"
  },
  "catalog/osobye-povody/den-rozhdeniya/": {
-  "date": "2026-10-26",
-  "hash": "81ea96ab2649f38a3189c3d07b1f40e1eaec82b6"
+  "date": "2026-11-04",
+  "hash": "ca7ffc0d8af2a44c346a0d70ec40a16d8c84ba9a"
  },
  "catalog/osobye-povody/hellouin/": {
-  "date": "2026-10-26",
-  "hash": "e9d91b5ee4f4b11febf72dc121f8b9b54c81788f"
+  "date": "2026-11-04",
+  "hash": "ef28ab5037ebd68691c6bf48b46c8286fb1c6369"
  },
  "catalog/osobye-povody/novyj-god/": {
-  "date": "2026-10-26",
-  "hash": "959e42d109535a9c49a490e9cc346ed66960daeb"
+  "date": "2026-11-04",
+  "hash": "3ce73a334ed0b7c578efcbb62479599b2084afbb"
  },
  "catalog/osobye-povody/pasha/": {
-  "date": "2026-10-26",
-  "hash": "5d46ec18a7ee6ceb016e51f1fc1e052a7fc129e9"
+  "date": "2026-11-04",
+  "hash": "48245cabdd702f27be9eae40c7a354f1ada6c5a9"
  },
  "catalog/osobye-povody/podarok-uchitelyu/": {
-  "date": "2026-10-26",
-  "hash": "5ea1f7431bce48478c63248b3aec3235122d39bb"
+  "date": "2026-11-04",
+  "hash": "86427771000a815d57a1b036b5796ece015502f7"
  },
  "catalog/podarochnye-nabory/": {
   "date": "2026-10-26",
-  "hash": "ee080613bdd345641821b53f21ac5cd41fa66230"
+  "hash": "7f1bc71573511172c3240c79d2b495289283fee4"
+ },
+ "catalog/rasprodazha/": {
+  "date": "2026-10-26",
+  "hash": "1fded650b7ccd2cd04a6ead36a31f8c3ed92d846"
  },
  "catalog/svechi-v-kashpo/": {
   "date": "2026-10-26",
-  "hash": "83f94a91c2fb4d090f11f77a281bedacf7e3ab85"
+  "hash": "8bb0cc96fd6df1bde8cad9c4eca9670f8c3cdf7e"
  },
  "corporate/": {
   "date": "2026-10-26",
@@ -184,12 +188,12 @@
   "hash": "fd560a2ff907688a2dd7ff927693e6b320d5a9dc"
  },
  "products/devochka-s-loshadkoy/": {
-  "date": "2026-10-26",
-  "hash": "885701e1e7340c2697615f559495e26704a30437"
+  "date": "2026-11-04",
+  "hash": "78197e81d56e6ced26fb3f8f04d5e440edf55d27"
  },
  "products/elochnaya-igrushka/": {
-  "date": "2026-10-26",
-  "hash": "da5763e04e2b8d7b5c65f0f859758a5d16b98dfd"
+  "date": "2026-11-04",
+  "hash": "4c53d8eeb318889c372515ff86576fc8bd604ef8"
  },
  "products/fistashkovaya-roza/": {
   "date": "2026-10-26",
@@ -213,11 +217,23 @@
  },
  "products/interernyy-nabor-minimalizm/": {
   "date": "2026-10-26",
-  "hash": "f81c25e5b30ba81b2e11e29fdefab37190d33580"
+  "hash": "c008a207f9a9e7a140cacfa440f790940617bc5c"
  },
  "products/izyashnye-linii-k/": {
   "date": "2026-10-26",
   "hash": "aae4eaf6e83221ca92e7cb738d0581452e9cd6af"
+ },
+ "products/karusel/": {
+  "date": "2026-11-04",
+  "hash": "8d4909fb4a093f8363880617c397e798687e5ae2"
+ },
+ "products/kozochka/": {
+  "date": "2026-11-04",
+  "hash": "8d0636bf5f6984d283e103041f0b59314249cab6"
+ },
+ "products/krolik-rasprodazha/": {
+  "date": "2026-10-26",
+  "hash": "7746ae5f96de85a1ce5452d0eaa453907a82be6b"
  },
  "products/krolik/": {
   "date": "2026-10-26",
@@ -248,8 +264,8 @@
   "hash": "1a0c559bc92eb8c946773fcc5b1df45dbbf06345"
  },
  "products/loshadka-kachalka/": {
-  "date": "2026-10-26",
-  "hash": "9ba948a6a8a823269a1885f45736bccd65b892a7"
+  "date": "2026-11-04",
+  "hash": "eff340265a2380cd8f9823a05d2a7d937bc4512d"
  },
  "products/mini-tykva/": {
   "date": "2026-10-26",
@@ -257,11 +273,11 @@
  },
  "products/minimalizm-k-m/": {
   "date": "2026-10-26",
-  "hash": "fafe18e3e0480e66108dcf633734a75bcbcdb8af"
+  "hash": "7899becddf5fa30ec5092b1199a06a7a398b976b"
  },
  "products/minimalizm-k/": {
   "date": "2026-10-26",
-  "hash": "abe2592ee586791912ef8a1bf22f1649c22526ac"
+  "hash": "aab47e8fc6b3b899013f5574ecbb777cc3b89d44"
  },
  "products/mishka-f/": {
   "date": "2026-10-26",
@@ -288,12 +304,12 @@
   "hash": "d69615416836a18c144a74f33708e613cac76aab"
  },
  "products/novogodniy-shar-elochki/": {
-  "date": "2026-10-26",
-  "hash": "9457b0223dc9409e154e56d986583475b774f258"
+  "date": "2026-11-04",
+  "hash": "9d2e84f8b1400746429de38bf11fac7f8d0fb6d4"
  },
  "products/novogodniy-shar-zolotaya-liniya/": {
-  "date": "2026-10-26",
-  "hash": "3fe44793deab7bb00b1f79e68be17f3f179ad678"
+  "date": "2026-11-04",
+  "hash": "866173cb5427f5ad86100bd4cf0f34b4edb250c5"
  },
  "products/ovalnyy-podnos-podstavka/": {
   "date": "2026-10-26",
@@ -333,7 +349,7 @@
  },
  "products/roza-f/": {
   "date": "2026-10-26",
-  "hash": "8e58ced131b4e410715e4597f8bf90ad877999ae"
+  "hash": "f523e1f6d5703075fc369832054d68849947bb0f"
  },
  "products/roza-intalia-k/": {
   "date": "2026-10-26",

@@ -460,7 +460,7 @@ def process_catalog() -> None:
     if not path.exists():
         return
     page = read(path)
-    page = fill(page, 'id="catalog-grid"', ''.join(catalog_card(p) for p in VISIBLE), path)
+    page = fill(page, 'id="catalog-grid"', ''.join(catalog_card(p) for p in VISIBLE if p['categoryId'] != 'sale'), path)
     payload = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
