@@ -9,7 +9,7 @@
  },
  "catalog/": {
   "date": "2026-11-05",
-  "hash": "ffd6d5f0f7d03a9cb370a4f29c12473a131f41cd"
+  "hash": "2bb6402c936ba8fb7479e4fcb6e688ad1e486631"
  },
  "catalog/aromaty-dlya-doma/": {
   "date": "2026-11-04",
@@ -24,8 +24,8 @@
   "hash": "86ffd98ba322aca9d285fd1934018bb852db55d5"
  },
  "catalog/formovye-svechi/": {
-  "date": "2026-11-04",
-  "hash": "b3b8052492cddb7fe1f3652bb42d92776c68cc1f"
+  "date": "2026-11-05",
+  "hash": "8b5ce449ab8fe981cecd2a0b323cc249d3484743"
  },
  "catalog/interjernye-svechi/": {
   "date": "2026-11-05",
@@ -36,8 +36,8 @@
   "hash": "f1acbec422aa948d7cf4cc691749aefaa649afd8"
  },
  "catalog/osobye-povody/": {
-  "date": "2026-11-04",
-  "hash": "24b400a9717c58c0f008630e0dfd21b771a61ff8"
+  "date": "2026-11-05",
+  "hash": "f76a5e23a075518f6803c8104ab8791f2cc34ab1"
  },
  "catalog/osobye-povody/14-fevralya/": {
   "date": "2026-11-04",
@@ -60,8 +60,8 @@
   "hash": "f0f4626620771b52aaa15f11607040c2aee14ed7"
  },
  "catalog/osobye-povody/novyj-god/": {
-  "date": "2026-11-04",
-  "hash": "3a0131f6731409ed9963cf983818218adac06c14"
+  "date": "2026-11-05",
+  "hash": "c549cd3fd65b67c07a7cfdc57b006c895a61812d"
  },
  "catalog/osobye-povody/pasha/": {
   "date": "2026-11-04",
@@ -268,8 +268,8 @@
   "hash": "1a0c559bc92eb8c946773fcc5b1df45dbbf06345"
  },
  "products/loshadka-kachalka/": {
-  "date": "2026-11-04",
-  "hash": "eff340265a2380cd8f9823a05d2a7d937bc4512d"
+  "date": "2026-11-05",
+  "hash": "641924040e2b0c7e65ad5b9a601bbaa17623cac7"
  },
  "products/mini-tykva/": {
   "date": "2026-10-26",
