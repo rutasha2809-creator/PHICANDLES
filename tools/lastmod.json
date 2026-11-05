@@ -8,8 +8,8 @@
   "hash": "8c3d2cb644d23fe3d7c097c34a157eb08b79e318"
  },
  "catalog/": {
-  "date": "2026-11-04",
-  "hash": "f495787501e8dca90971920865235b75581ddecc"
+  "date": "2026-11-05",
+  "hash": "ffd6d5f0f7d03a9cb370a4f29c12473a131f41cd"
  },
  "catalog/aromaty-dlya-doma/": {
   "date": "2026-11-04",
@@ -28,8 +28,8 @@
   "hash": "b3b8052492cddb7fe1f3652bb42d92776c68cc1f"
  },
  "catalog/interjernye-svechi/": {
-  "date": "2026-11-04",
-  "hash": "1c20768f60089243726a86d8452331a5c2242c69"
+  "date": "2026-11-05",
+  "hash": "442a7e59ecf27897d00880c94108049cd2a10e43"
  },
  "catalog/kontejnernye-svechi/": {
   "date": "2026-11-04",
@@ -222,6 +222,10 @@
  "products/izyashnye-linii-k/": {
   "date": "2026-10-26",
   "hash": "aae4eaf6e83221ca92e7cb738d0581452e9cd6af"
+ },
+ "products/kaplya/": {
+  "date": "2026-11-05",
+  "hash": "04e9ed3f754e3f7219ae9d2d596201ebfacbbb09"
  },
  "products/karusel/": {
   "date": "2026-11-04",
