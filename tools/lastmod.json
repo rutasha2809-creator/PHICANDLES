@@ -8,12 +8,12 @@
   "hash": "8c3d2cb644d23fe3d7c097c34a157eb08b79e318"
  },
  "catalog/": {
-  "date": "2026-11-10",
-  "hash": "5d572dc1c1a35e7203325ca7d2fd4188cafa0bc7"
+  "date": "2026-11-17",
+  "hash": "a25592feaf24f2b565f6e3365fe3747af18b4ff4"
  },
  "catalog/aromaty-dlya-doma/": {
-  "date": "2026-11-04",
-  "hash": "f4aef80daf5dde56e882d94898439964a6a7d09b"
+  "date": "2026-11-17",
+  "hash": "a39200213ec852d20fa8f1ac6cdecbb6931f011f"
  },
  "catalog/dekor-dlya-doma/": {
   "date": "2026-11-04",
@@ -362,6 +362,10 @@
  "products/salfetnica-bubl/": {
   "date": "2026-10-26",
   "hash": "9cc674914ebae180a7a331cc0352dcde5c5758e1"
+ },
+ "products/sashe-cvetushchiy-sad/": {
+  "date": "2026-11-17",
+  "hash": "966da02a0b1243c119c7d5014cc0a2e92e9f560a"
  },
  "products/serdtse/": {
   "date": "2026-10-26",
