@@ -8,8 +8,8 @@
   "hash": "8c3d2cb644d23fe3d7c097c34a157eb08b79e318"
  },
  "catalog/": {
-  "date": "2026-11-17",
-  "hash": "a25592feaf24f2b565f6e3365fe3747af18b4ff4"
+  "date": "2026-11-27",
+  "hash": "249fddf4274401a972ce2c262e9b465f8261931a"
  },
  "catalog/aromaty-dlya-doma/": {
   "date": "2026-11-17",
@@ -36,8 +36,8 @@
   "hash": "f1acbec422aa948d7cf4cc691749aefaa649afd8"
  },
  "catalog/osobye-povody/": {
-  "date": "2026-11-10",
-  "hash": "4b38f01f9b5ee48983b05ae3dd80a16eb32de5ed"
+  "date": "2026-11-27",
+  "hash": "3081c17b0e16f4e6d21ad9dc97b1202a3c372677"
  },
  "catalog/osobye-povody/14-fevralya/": {
   "date": "2026-11-04",
@@ -60,8 +60,8 @@
   "hash": "f0f4626620771b52aaa15f11607040c2aee14ed7"
  },
  "catalog/osobye-povody/novyj-god/": {
-  "date": "2026-11-10",
-  "hash": "50f751618e9cde49269b30dab9228853f2b3b778"
+  "date": "2026-11-27",
+  "hash": "51bc835af41e751ca02ca0932be5d08e981d5421"
  },
  "catalog/osobye-povody/pasha/": {
   "date": "2026-11-04",
@@ -271,6 +271,10 @@
   "date": "2026-11-05",
   "hash": "641924040e2b0c7e65ad5b9a601bbaa17623cac7"
  },
+ "products/mandarin/": {
+  "date": "2026-11-27",
+  "hash": "6818efd014060d55a57500856d787d0355f31f75"
+ },
  "products/mini-tykva/": {
   "date": "2026-10-26",
   "hash": "5d89577ebfb68ff71aac6dca7e503ae0c152c3c4"
@@ -342,6 +346,10 @@
  "products/podstavka-dlya-yaits/": {
   "date": "2026-10-26",
   "hash": "2b91f2143e95d571f0b0a73a6e55326b264ab4b7"
+ },
+ "products/podsvechnik-rozhdestvenskiy-domik/": {
+  "date": "2026-11-25",
+  "hash": "cf216403a73b493244eac0de00d64057d420cd4d"
  },
  "products/podsvechnik-tykva/": {
   "date": "2026-10-26",
