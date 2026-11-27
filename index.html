@@ -33,21 +33,15 @@
   .hp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 32px; }
   .hp-link { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 2px; white-space: nowrap; }
 
-  .hp-hero { padding: 48px 0 0; }
-  .hp-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; }
-  .hp-hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; font-size: clamp(2.1rem, 3.3vw, 3.1rem); line-height: 1.15; letter-spacing: 0.005em; margin: 0 0 22px; text-wrap: balance; }
-  .hp-hero__brand { display: block; margin-top: 14px; font-family: 'Jost', sans-serif; font-weight: 400; font-size: 0.78rem; letter-spacing: 0.42em; color: var(--muted); }
-  .hp-hero__lead { font-size: 0.98rem; line-height: 1.8; color: var(--muted); margin: 0 0 16px; max-width: 34em; }
-  .hp-hero__lead + .hp-hero__actions { margin-top: 30px; }
-  .hp-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hp-hero__actions { gap: 10px; }
-  .hp-hero__actions a { padding: 14px 20px; }
-  .hp-hero__media { display: grid; grid-template-columns: 2.4fr 1fr; grid-template-rows: 0.9fr 1.78fr 0.9fr; grid-template-areas: "m a" "m c" "m b"; gap: 8px; aspect-ratio: 0.98 / 1; }
-  .hp-hero__media img { width: 100%; height: 100% !important; object-fit: cover; min-height: 0; }
-  .hp-hero__main { grid-area: m; }
-  .hp-hero__a { grid-area: a; object-position: center 52%; }
-  .hp-hero__c { grid-area: c; object-position: center 55%; }
-  .hp-hero__b { grid-area: b; object-position: center 47%; }
+  .hp-hero { padding: 24px 0 0; }
+  .hp-hero__inner { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); background: #f5eee5; }
+  .hp-hero__text { align-self: center; padding: clamp(24px, 5vw, 72px); }
+  .hp-hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 5.2vw, 4.6rem); line-height: .98; margin: 0 0 18px; }
+  .hp-hero__lead { font-size: 1rem; line-height: 1.55; color: #514338; margin: 0 0 22px; max-width: 26em; }
+  .hp-hero__cta { display: inline-block; padding: 13px 22px; background: #713a2d; border-color: #713a2d; }
+  .hp-hero__media { min-width: 0; position: relative; min-height: clamp(310px, 39vw, 510px); }
+  .hp-hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; }
+  .hp-hero + .hp-section { padding-top: clamp(36px, 5vw, 64px); }
   .hp-usp { list-style: none; margin: 64px 0 0; padding: 28px 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .hp-usp li { padding: 0 20px; }
   .hp-usp li + li { border-left: 1px solid var(--line); }
@@ -103,7 +97,7 @@
   .hp-guide p { margin: 0; font-size: .92rem; line-height: 1.65; color: var(--muted); }
 
   @media (max-width: 980px) {
-    .hp-hero__inner, .hp-about__inner, .hp-corp { grid-template-columns: 1fr; gap: 40px; }
+    .hp-about__inner, .hp-corp { grid-template-columns: 1fr; gap: 40px; }
     .hp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hp-cats, .hp-reviews, .hp-guides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hp-usp { grid-template-columns: 1fr 1fr; row-gap: 24px; }
@@ -116,8 +110,10 @@
     .hp-corp__collage { grid-auto-rows: auto; }
     .hp-corp__collage img { height: auto !important; aspect-ratio: 1 / 1; }
     .hp-section { padding-top: 64px; }
-    .hp-hero { padding-top: 24px; }
-    .hp-hero__actions a { flex: 1 1 100%; text-align: center; }
+    .hp-hero { padding-top: 12px; }
+    .hp-hero__inner { grid-template-columns: 1fr; }
+    .hp-hero__media { grid-row: 1; min-height: 0; aspect-ratio: 4 / 3; }
+    .hp-hero__text { padding: 20px; }
     .hp-cats { grid-template-columns: 1fr 1fr; gap: 10px; }
     .hp-cat__name { font-size: 1.15rem; left: 12px; right: 12px; bottom: 10px; }
     .hp-cards { gap: 28px 12px; }
@@ -153,35 +149,20 @@
 
   <main class="hp">
     <section class="hp-hero">
-      <div class="container hp-hero__inner">
-        <div class="hp-hero__text">
-          <span class="hp-eyebrow">Свечи и декор ручной работы</span>
-          <h1>Ароматические свечи ручной работы <span class="hp-hero__brand">PHICANDLES</span></h1>
-          <p class="hp-hero__lead">Делаем свечи из натурального воска и декор для дома и в подарок.</p>
-          <div class="hp-hero__actions">
-            <a class="button" href="./catalog/osobye-povody/novyj-god/">Новогодняя коллекция</a>
-            <a class="button-secondary" href="./catalog/">Смотреть каталог</a>
-            <a class="button-secondary" href="./corporate/">Корпоративные подарки</a>
-            <a class="button-secondary" href="./about/">О нас</a>
+      <div class="container">
+        <div class="hp-hero__inner">
+          <div class="hp-hero__text">
+            <span class="hp-eyebrow">Свечи и декор ручной работы</span>
+            <h1>Свечи и декор к Новому году</h1>
+            <p class="hp-hero__lead">Свечи в форме ёлочных игрушек, нарядные кашпо и домики с тёплым светом в окошках.</p>
+            <a class="button hp-hero__cta" href="./catalog/osobye-povody/novyj-god/">Выбрать подарок</a>
+          </div>
+          <div class="hp-hero__media">
+            <img src="./assets/img/products/n29-domik-2.jpg" alt="Три белых подсвечника с тёплым светом в звёздных окошках" width="900" height="1200" fetchpriority="high">
           </div>
         </div>
-        <div class="hp-hero__media">
-          <img class="hp-hero__main" src="./assets/img/about-lifestyle.jpg" alt="Композиция из свечей ручной работы PHICANDLES">
-          <img class="hp-hero__a" src="./assets/img/covers/Main-cover-1.jpg" alt="Аромалампы и ароматы для дома PHICANDLES">
-          <img class="hp-hero__b" src="./assets/img/covers/Main-cover-3.jpg" alt="Композиция из свечей-пионов в фирменном кашпо PHICANDLES">
-          <img class="hp-hero__c" src="./assets/img/covers/Main-cover-4.jpg" alt="Ароматическая свеча «Карибское побережье» в стеклянной банке PHICANDLES">
-        </div>
-      </div>
-      <div class="container">
-        <ul class="hp-usp">
-          <li><strong>Ручная работа</strong><span>каждое изделие изготавливаем вручную</span></li>
-          <li><strong>Натуральный воск</strong><span>соевый, кокосовый, пчелиный, оливковый</span></li>
-          <li><strong>30 ароматов</strong><span>от свежих до пряных</span></li>
-          <li><strong>Доставка по России</strong><span>в бережной упаковке</span></li>
-        </ul>
       </div>
     </section>
-
     <section class="hp-section">
       <div class="container">
         <div class="hp-head"><h2>Коллекции</h2><a class="hp-link" href="./catalog/">Весь каталог →</a></div>
@@ -215,7 +196,7 @@
             <span class="hp-cat__name">Подарочные наборы</span>
           </a>
           <a class="hp-cat" href="/catalog/osobye-povody/">
-            <img src="./assets/img/products/rose-buket.jpg" alt="Особые поводы" loading="lazy">
+            <img src="./assets/img/covers/osobye-povody-elochnaya-igrushka.png" alt="Особые поводы" loading="lazy">
             <span class="hp-cat__name">Особые поводы</span>
           </a>
           <a class="hp-cat" href="/catalog/deserty-i-frukty/">
@@ -228,6 +209,12 @@
           </a>
         <!--/hp:cats-->
         </div>
+        <ul class="hp-usp">
+          <li><strong>Ручная работа</strong><span>каждое изделие изготавливаем вручную</span></li>
+          <li><strong>Натуральный воск</strong><span>соевый, кокосовый, пчелиный, оливковый</span></li>
+          <li><strong>30 ароматов</strong><span>от свежих до пряных</span></li>
+          <li><strong>Доставка по России</strong><span>в бережной упаковке</span></li>
+        </ul>
       </div>
     </section>
 
@@ -437,7 +424,7 @@
       "id": "occasions",
       "name": "Особые поводы",
       "description": "",
-      "image": "assets/img/products/rose-buket.jpg",
+      "image": "assets/img/covers/osobye-povody-elochnaya-igrushka.png",
       "slug": "osobye-povody",
       "h1": "Свечи в подарок на праздники",
       "intro": "Подборки к датам, которые хочется отметить красиво. Выберите повод, а подходящие свечи мы уже собрали.",
