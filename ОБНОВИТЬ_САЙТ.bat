@@ -1,55 +1,43 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-
-echo === Step 0a: Convert all product pages to accordion layout ===
-python convert_accordion.py --no-wait
-if %errorlevel% neq 0 ( echo WARNING: convert_accordion.py finished with errors, continuing... )
-echo Done
-
-echo.
-echo === Step 0b: Propagate catalog to all pages ===
-python propagate.py --no-wait
-if %errorlevel% neq 0 ( echo WARNING: propagate.py finished with errors, continuing... )
-echo Done
-
-echo.
-echo === Step 0c: SEO (texts in HTML, sitemap, llms.txt) ===
-python tools/seo_static.py
-if %errorlevel% neq 0 ( echo WARNING: seo_static.py finished with errors, continuing... )
-echo Done
-
-echo.
-echo === Step 1: Remove git lock files ===
-if exist ".git\index.lock" (
-    del /f ".git\index.lock"
-    echo Done: index.lock removed
-) else (
-    echo OK: no index.lock found
+set "SITE_PYTHON=python"
+python -c "import PIL" >nul 2>&1
+if errorlevel 1 (
+    set "SITE_PYTHON=%LOCALAPPDATA%\Programs\Python\Python313\python.exe"
+    "%LOCALAPPDATA%\Programs\Python\Python313\python.exe" -c "import PIL" >nul 2>&1
+    if errorlevel 1 set "SITE_PYTHON=%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
 )
-if exist ".git\HEAD.lock" (
-    del /f ".git\HEAD.lock"
-    echo Done: HEAD.lock removed
-) else (
-    echo OK: no HEAD.lock found
+"%SITE_PYTHON%" -c "import PIL" >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Python with Pillow is required.
+    pause
+    exit /b 1
 )
-
-echo.
-echo === Step 2: Stage all changes ===
+if exist ".git\index.lock" (echo ERROR: Git index is locked. & pause & exit /b 1)
+if exist ".git\HEAD.lock" (echo ERROR: Git HEAD is locked. & pause & exit /b 1)
+echo === Preparing pages ===
+"%SITE_PYTHON%" convert_accordion.py --no-wait
+if errorlevel 1 goto failed
+"%SITE_PYTHON%" propagate.py --no-wait
+if errorlevel 1 goto failed
+"%SITE_PYTHON%" tools/seo_static.py
+if errorlevel 1 goto failed
+echo === Saving changes ===
 git add -A
-echo Done
-git status --short
-
-echo.
-echo === Step 3: Commit ===
-git commit -m "Update site"
-if %errorlevel% neq 0 ( echo Nothing new to commit, pushing existing commits... )
-
-echo.
-echo === Step 4: Push to GitHub ===
+if errorlevel 1 goto failed
+git diff --cached --quiet
+if errorlevel 1 (
+    git commit -m "Update site"
+    if errorlevel 1 goto failed
+)
+echo === Publishing ===
 git push origin HEAD:main
-if %errorlevel% neq 0 ( echo ERROR at push - check internet/GitHub credentials && pause && exit /b 1 )
-
-echo.
-echo === DONE! Wait 2 min then press Ctrl+Shift+R on the site ===
+if errorlevel 1 goto failed
+echo Done. Wait a few minutes and refresh the site.
 pause
+exit /b 0
+:failed
+echo ERROR: Update stopped. Check the message above.
+pause
+exit /b 1
