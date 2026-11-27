@@ -34,13 +34,30 @@
   .hp-link { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 2px; white-space: nowrap; }
 
   .hp-hero { padding: 24px 0 0; }
-  .hp-hero__inner { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); background: #f5eee5; }
-  .hp-hero__text { align-self: center; padding: clamp(24px, 5vw, 72px); }
-  .hp-hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 5.2vw, 4.6rem); line-height: .98; margin: 0 0 18px; }
+  .hp-hero__inner { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); background: #fff; gap: 5px; }
+  .hp-hero__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    padding: clamp(82px, 7vw, 100px) clamp(32px, 5vw, 72px) clamp(32px, 5vw, 72px);
+    color: var(--text);
+    background: linear-gradient(145deg, #fcf8f0, #f1e6d6);
+  }
+  .hp-hero__text::before { content: ""; position: absolute; inset: 12px; border: 1px solid #b7985e80; pointer-events: none; }
+  .hp-hero__bow { position: absolute; top: 0; left: 0; width: clamp(92px, 9vw, 122px); height: auto; pointer-events: none; }
+  .hp-hero__text .hp-eyebrow { color: #6b5435; margin-bottom: 18px; }
+  .hp-hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(2.4rem, 5vw, 4.45rem); line-height: 1.06; margin: 0 0 18px; text-wrap: balance; }
   .hp-hero__lead { font-size: 1rem; line-height: 1.55; color: #514338; margin: 0 0 22px; max-width: 26em; }
-  .hp-hero__cta { display: inline-block; padding: 13px 22px; background: #713a2d; border-color: #713a2d; }
-  .hp-hero__media { min-width: 0; position: relative; min-height: clamp(310px, 39vw, 510px); }
-  .hp-hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; }
+  .hp-hero__cta { display: inline-block; padding: 13px 22px; font-weight: 500; }
+  .hp-hero__cta:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+  .hp-hero__media { display: grid; min-width: 0; min-height: clamp(330px, 39vw, 510px); grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .hp-hero__photo { position: relative; min-height: 0; overflow: hidden; }
+  .hp-hero__photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hp-hero__photo--carousel { grid-row: span 2; }
+  .hp-hero__photo--ornaments img { object-position: 50% 67%; }
+  .hp-hero__photo--houses img { object-position: 50% 65%; }
   .hp-hero + .hp-section { padding-top: clamp(36px, 5vw, 64px); }
   .hp-usp { list-style: none; margin: 64px 0 0; padding: 28px 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .hp-usp li { padding: 0 20px; }
@@ -112,8 +129,10 @@
     .hp-section { padding-top: 64px; }
     .hp-hero { padding-top: 12px; }
     .hp-hero__inner { grid-template-columns: 1fr; }
-    .hp-hero__media { grid-row: 1; min-height: 0; aspect-ratio: 4 / 3; }
-    .hp-hero__text { padding: 20px; }
+    .hp-hero__media { grid-row: 1; min-height: 0; aspect-ratio: 5 / 4; gap: 4px; }
+    .hp-hero__text { padding: 70px 26px 26px; }
+    .hp-hero__text::before { inset: 8px; }
+    .hp-hero__bow { width: 88px; }
     .hp-cats { grid-template-columns: 1fr 1fr; gap: 10px; }
     .hp-cat__name { font-size: 1.15rem; left: 12px; right: 12px; bottom: 10px; }
     .hp-cards { gap: 28px 12px; }
@@ -148,17 +167,68 @@
 
 
   <main class="hp">
+    <!-- С 8 января 2027 года сменить новогоднюю тему главной: обновить заголовок, фото и ссылку кнопки, пересмотреть сезонную обложку «Особые поводы». -->
     <section class="hp-hero">
       <div class="container">
         <div class="hp-hero__inner">
           <div class="hp-hero__text">
+            <svg class="hp-hero__bow" viewBox="0 0 126 90" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="hp-ribbon-red" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop stop-color="#6d151b"/>
+                  <stop offset=".26" stop-color="#b3383b"/>
+                  <stop offset=".43" stop-color="#e17869"/>
+                  <stop offset=".56" stop-color="#aa282e"/>
+                  <stop offset=".8" stop-color="#65151d"/>
+                  <stop offset="1" stop-color="#a33034"/>
+                </linearGradient>
+                <radialGradient id="hp-ribbon-fold">
+                  <stop stop-color="#4f0813" stop-opacity=".94"/>
+                  <stop offset="1" stop-color="#731420" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="hp-holly-green" x2="60%" y2="100%">
+                  <stop stop-color="#677d5b"/>
+                  <stop offset="1" stop-color="#223d2c"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 60 68 0h23L0 80Z" fill="url(#hp-ribbon-red)"/>
+              <path d="M0 63 72 0M0 76 86 0" fill="none" stroke="#d4b16e"/>
+              <g fill="url(#hp-holly-green)">
+                <path d="M43 42Q29 20 7 19q7 7 3 12 9 0 7 9 7-3 10 5 8-5 16-3Z"/>
+                <path d="M40 44Q19 37 4 49q11 0 12 8 7-5 12 2 2-8 12-15Z"/>
+                <path d="M66 40Q80 19 103 17q-8 7-3 12-9 1-6 9-10-3-13 5-8-5-15-3Z"/>
+                <path d="M68 43q23-7 39 8-10-1-12 7-8-6-13 1-4-8-14-16Z"/>
+              </g>
+              <g fill="#b62f32" stroke="#76181d" stroke-width=".55">
+                <circle cx="21" cy="44" r="3"/><circle cx="26" cy="48" r="3.1"/><circle cx="16" cy="48" r="2.4"/>
+                <circle cx="89" cy="43" r="3"/><circle cx="94" cy="46" r="2.6"/><circle cx="88" cy="49" r="2.5"/>
+              </g>
+              <g fill="url(#hp-ribbon-red)" stroke="#dfbd78" stroke-width="1.05" stroke-linejoin="round">
+                <path d="M51 34C40 41 36 54 23 76l13-4 6 11C50 64 54 48 56 39Z"/>
+                <path d="M57 35c14 4 18 25 30 45l-12-5-7 9C61 64 56 48 54 41Z"/>
+                <path d="M51 30C40 29 34 15 18 16c-4 10-5 21 1 29 12-2 23-3 33-9Z"/>
+                <path d="M58 29c11-2 16-15 32-15 5 10 6 21 0 29-13 0-23-3-32-8Z"/>
+              </g>
+              <path d="M49 33C37 27 25 19 23 29c-2 9 13 12 26 5Zm11 0c11-7 23-15 25-6 2 9-13 13-25 6Z" fill="url(#hp-ribbon-fold)"/>
+              <g fill="url(#hp-ribbon-red)" stroke="#dfbd78" stroke-width=".9">
+                <path d="M49 27q6 2 12 0l1 12q-7 3-14 0Z"/>
+              </g>
+            </svg>
             <span class="hp-eyebrow">Свечи и декор ручной работы</span>
-            <h1>Свечи и декор к Новому году</h1>
+            <h1>Свечи и декор к Новому году и Рождеству</h1>
             <p class="hp-hero__lead">Свечи в форме ёлочных игрушек, нарядные кашпо и домики с тёплым светом в окошках.</p>
             <a class="button hp-hero__cta" href="./catalog/osobye-povody/novyj-god/">Выбрать подарок</a>
           </div>
           <div class="hp-hero__media">
-            <img src="./assets/img/products/n29-domik-2.jpg" alt="Три белых подсвечника с тёплым светом в звёздных окошках" width="900" height="1200" fetchpriority="high">
+            <div class="hp-hero__photo hp-hero__photo--carousel">
+              <img src="./assets/img/products/n27-karusel-1.jpg" alt="Белое кашпо «Карусель» с рельефными лошадками и золотой отделкой" fetchpriority="high">
+            </div>
+            <div class="hp-hero__photo hp-hero__photo--ornaments">
+              <img src="./assets/img/covers/osobye-povody-elochnaya-igrushka.png" alt="Молочная и розовая свечи в форме ёлочных шаров среди веток хвои" decoding="async">
+            </div>
+            <div class="hp-hero__photo hp-hero__photo--houses">
+              <img src="./assets/img/products/n29-domik-2.jpg" alt="Три рождественских домика со светящимися окошками" decoding="async">
+            </div>
           </div>
         </div>
       </div>
