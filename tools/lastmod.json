@@ -1,7 +1,7 @@
 {
  "": {
-  "date": "2026-11-04",
-  "hash": "687756941533512f008d545ba3e8cc12c5dd1de9"
+  "date": "2026-11-27",
+  "hash": "0643217c1ec9966971e1ebf1a4582f27c85a95f9"
  },
  "about/": {
   "date": "2026-10-26",
@@ -273,7 +273,7 @@
  },
  "products/mandarin/": {
   "date": "2026-11-27",
-  "hash": "3dae70398248a8bf2a452aad02c99a9dedf42195"
+  "hash": "8f208edd0b5774f9a992c5ffcdb7312a67584c6e"
  },
  "products/mini-tykva/": {
   "date": "2026-10-26",
@@ -348,8 +348,8 @@
   "hash": "2b91f2143e95d571f0b0a73a6e55326b264ab4b7"
  },
  "products/podsvechnik-rozhdestvenskiy-domik/": {
-  "date": "2026-11-25",
-  "hash": "cf216403a73b493244eac0de00d64057d420cd4d"
+  "date": "2026-11-27",
+  "hash": "633511580d7fec9ff07123c297308ff90a81320e"
  },
  "products/podsvechnik-tykva/": {
   "date": "2026-10-26",

@@ -563,6 +563,12 @@ button, select, input { font: inherit; }
   font-size: 1.15rem;
   font-weight: 500; color: var(--text); letter-spacing: 0.02em;
 }
+.product-purchase-summary {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
 .product-price-old { font-size: 0.8em; font-weight: 400; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
 .product-price-hero__meta { display: none; }
 .product-price-hero__rating { display: none; }
@@ -1035,20 +1041,24 @@ main.section[data-product-root] { padding-top: 22px; }
   gap: 4px;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 900px) {
   /* Header: row with logo left, mobile controls right */
   .header-inner {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0;
+    gap: 8px;
     position: relative;
   }
-  /* Резервируем место под кнопки гамбургера до загрузки JS — предотвращает мигание логотипа */
-  .branding { max-width: calc(100% - 110px); }
+  .header-inner.has-mobile-nav { flex-wrap: nowrap; }
+  .has-mobile-nav .branding { flex: 0 1 280px; }
+  .has-mobile-nav .branding-tagline { display: none; }
 
-  /* Hide desktop nav pills */
   .header-actions {
+    flex-wrap: wrap;
+  }
+  .has-mobile-nav .header-actions {
     display: none;
     flex-direction: column;
     align-items: stretch;
@@ -1063,7 +1073,7 @@ main.section[data-product-root] { padding-top: 22px; }
     gap: 4px;
     z-index: 200;
   }
-  .header-actions.nav-open { display: flex; }
+  .has-mobile-nav .header-actions.nav-open { display: flex; }
   .header-actions .pill {
     display: block;
     text-align: left;
@@ -1071,10 +1081,10 @@ main.section[data-product-root] { padding-top: 22px; }
     border-radius: 6px;
   }
   /* Hide cart pill inside dropdown (we show separate mobile cart link) */
-  .header-actions .pill[href*="cart"] { display: none; }
+  .has-mobile-nav .header-actions .cart-toggle { display: none; }
 
   /* Show hamburger & mobile cart */
-  .header-mobile-actions { display: flex; }
+  .header-mobile-actions { display: flex; flex-shrink: 0; }
   .nav-burger { display: flex; }
   .nav-cart-mobile {
     display: inline-flex;
@@ -1091,7 +1101,9 @@ main.section[data-product-root] { padding-top: 22px; }
 
   /* Site header needs position for dropdown */
   .site-header { position: relative; }
+}
 
+@media (max-width: 680px) {
   .hero { padding: 36px 0 22px; }
   .hero-card { padding: 26px 20px; }
   .summary-card { padding: 20px; }

@@ -618,8 +618,12 @@ function initMobileNav() {
 
   // Гамбургер
   const burger = document.createElement('button');
+  burger.type = 'button';
   burger.className = 'nav-burger';
-  burger.setAttribute('aria-label', 'Открыть меню');
+  burger.setAttribute('aria-label', 'Меню');
+  burger.setAttribute('aria-expanded', 'false');
+  if (!actions.id) actions.id = 'header-navigation';
+  burger.setAttribute('aria-controls', actions.id);
   burger.innerHTML =
     '<span class="nav-burger__line"></span>' +
     '<span class="nav-burger__line"></span>' +
@@ -627,27 +631,25 @@ function initMobileNav() {
   mobileGroup.appendChild(burger);
 
   headerInner.appendChild(mobileGroup);
+  headerInner.classList.add('has-mobile-nav');
 
-  // Открыть / закрыть
-  burger.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var isOpen = actions.classList.toggle('nav-open');
-    burger.classList.toggle('nav-burger--open', isOpen);
+  function setMenuOpen(open) {
+    actions.classList.toggle('nav-open', open);
+    burger.classList.toggle('nav-burger--open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  }
+  burger.addEventListener('click', () => {
+    setMenuOpen(!actions.classList.contains('nav-open'));
   });
-
-  // Клик вне меню — закрыть
-  document.addEventListener('click', function () {
-    actions.classList.remove('nav-open');
-    burger.classList.remove('nav-burger--open');
+  document.addEventListener('click', (event) => {
+    if (!headerInner.contains(event.target)) setMenuOpen(false);
   });
-  actions.addEventListener('click', function (e) { e.stopPropagation(); });
-
-  // Клик по ссылке — закрыть
-  actions.querySelectorAll('a.pill').forEach(function (link) {
-    link.addEventListener('click', function () {
-      actions.classList.remove('nav-open');
-      burger.classList.remove('nav-burger--open');
-    });
+  actions.addEventListener('click', () => setMenuOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && actions.classList.contains('nav-open')) {
+      setMenuOpen(false);
+      if (burger.getClientRects().length) burger.focus();
+    }
   });
 }
 
