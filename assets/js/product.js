@@ -278,10 +278,11 @@ function setupGallery(product, mainImg) {
     return;
   }
   thumbs.classList.remove('hidden');
+  const showPreviews = root.hasAttribute('data-gallery-previews');
   thumbs.innerHTML = paths
     .map(
       (rel, i) => `
-    <button type="button" class="product-gallery-thumb${i === 0 ? ' is-active' : ''}" data-gallery-index="${i}" aria-label="Фото ${i + 1}"></button>`,
+    <button type="button" class="product-gallery-thumb${i === 0 ? ' is-active' : ''}" data-gallery-index="${i}" aria-label="Фото ${i + 1}" aria-pressed="${i === 0}">${showPreviews ? `<img src="../../${escapeAttr(rel)}" alt="">` : ''}</button>`,
     )
     .join('');
 
@@ -295,6 +296,7 @@ function setupGallery(product, mainImg) {
     mainImg.src = `../../${rel}`;
     thumbs.querySelectorAll('.product-gallery-thumb').forEach((btn, j) => {
       btn.classList.toggle('is-active', j === currentIndex);
+      btn.setAttribute('aria-pressed', String(j === currentIndex));
     });
   };
 
@@ -318,12 +320,12 @@ function setupGallery(product, mainImg) {
   nextBtn.innerHTML = '&#8250;';
   nextBtn.addEventListener('click', () => setIndex(currentIndex + 1));
 
-  root.appendChild(prevBtn);
-  root.appendChild(nextBtn);
+  const mainWrap = root.querySelector('.product-gallery-main') || mainImg.parentElement;
+  const arrowContainer = showPreviews ? mainWrap : root;
+  arrowContainer.append(prevBtn, nextBtn);
 
   // Свайп пальцем.
   let touchStartX = 0;
-  const mainWrap = root.querySelector('.product-gallery-main') || mainImg.parentElement;
   mainWrap.addEventListener('touchstart', (e) => {
     touchStartX = e.changedTouches[0].clientX;
   }, { passive: true });
