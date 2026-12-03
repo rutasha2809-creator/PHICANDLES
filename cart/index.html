@@ -85,6 +85,7 @@
       gap: 12px;
     }
     .order-form__field { display: flex; flex-direction: column; gap: 5px; }
+    .order-form__field[hidden] { display: none; }
     .order-form__field--full { grid-column: 1 / -1; }
     .order-form__label {
       font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
@@ -308,6 +309,20 @@
                 <input class="order-form__input" type="email" id="f-email" placeholder="your@email.com" required>
               </div>
               <div class="order-form__field order-form__field--full">
+                <label class="order-form__label" for="f-contact-method">Как с вами связаться? *</label>
+                <select class="order-form__select order-form__input" id="f-contact-method" required>
+                  <option value="">Выберите удобный способ</option>
+                  <option value="Telegram">Telegram</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Телефон">Телефон</option>
+                  <option value="Email">Электронная почта</option>
+                </select>
+              </div>
+              <div class="order-form__field order-form__field--full" id="telegram-username-wrap" hidden>
+                <label class="order-form__label" for="f-telegram">Имя пользователя в Telegram *</label>
+                <input class="order-form__input" type="text" id="f-telegram" placeholder="@username" autocomplete="off" maxlength="33">
+              </div>
+              <div class="order-form__field order-form__field--full">
                 <label class="order-form__label" for="f-delivery">Способ доставки *</label>
                 <p id="fragile-notice" style="display:none;margin:0 0 8px;padding:8px 12px;background:#fdf6e3;border:1px solid #e8d8a0;font-size:0.82rem;color:#7a5c00;line-height:1.5;">
                   В вашем заказе есть хрупкие изделия: доставка по Москве возможна только курьером.
@@ -411,26 +426,8 @@
             </div>
             <p class="promo-msg" id="promo-msg"></p>
 
-            <!-- Способы оплаты -->
-            <div class="pay-tabs">
-              <button class="pay-tab active" id="tab-qr" type="button">QR-код</button>
-              <button class="pay-tab" id="tab-bank" type="button">Банковский перевод</button>
-            </div>
-
-            <div class="qr-block" id="pay-panel-qr">
-              <div class="qr-block__img">
-                <img src="../assets/img/qr-payment.jpg" alt="QR-код для оплаты PHICANDLES">
-              </div>
-              <div class="qr-block__text">
-                Предоплата 100% после согласования заказа и итоговой суммы. Мы свяжемся с вами и подскажем, как оплатить.<br>Фискальный чек об оплате придёт на ваш email.
-              </div>
-            </div>
-
-            <div class="bank-block" id="pay-panel-bank">
-              <p><strong>Реквизиты для перевода</strong></p>
-              <p>Реквизиты отправим в переписке после подтверждения заказа.<br>
-              Полные реквизиты также доступны в разделе <a href="/oferta/#rekvizity" target="_blank" style="color:inherit;text-decoration:underline;">Оферта → Реквизиты</a>.</p>
-              <p style="margin-top:4px;">Предоплата 100% после согласования заказа и итоговой суммы.<br>Фискальный чек об оплате придёт на ваш email.</p>
+            <div class="qr-block">
+              <div class="qr-block__text">Предоплата 100% после согласования заказа и итоговой суммы. Мы свяжемся с вами и отправим инструкции по оплате.</div>
             </div>
 
             <!-- Согласие и кнопка -->
@@ -751,22 +748,36 @@
     renderCart();
   });
 
+  const contactMethodField = document.getElementById('f-contact-method');
+  const telegramField = document.getElementById('f-telegram');
+  contactMethodField.addEventListener('change', () => {
+    const isTelegram = contactMethodField.value === 'Telegram';
+    document.getElementById('telegram-username-wrap').hidden = !isTelegram;
+    telegramField.required = isTelegram;
+  });
+
   // Оформление заказа
   document.getElementById('btn-submit').addEventListener('click', async () => {
     const name     = document.getElementById('f-name').value.trim();
     const phone    = document.getElementById('f-phone').value.trim();
     const email    = document.getElementById('f-email').value.trim();
+    const contactMethod = contactMethodField.value;
+    const telegramUsername = telegramField.value.trim();
     const delivery = document.getElementById('f-delivery').value;
     const address  = document.getElementById('f-address').value.trim();
     const comment  = document.getElementById('f-comment').value.trim();
     const errEl    = document.getElementById('form-error');
 
-    if (!name || !phone || !email || !delivery) {
+    if (!name || !phone || !email || !delivery || !contactMethod) {
       errEl.textContent = 'Пожалуйста, заполните все обязательные поля.';
       return;
     }
     if (!/\S+@\S+\.\S+/.test(email)) {
       errEl.textContent = 'Введите корректный email.';
+      return;
+    }
+    if (contactMethod === 'Telegram' && !/^@?[a-zA-Z0-9_]{5,32}$/.test(telegramUsername)) {
+      errEl.textContent = 'Укажите имя пользователя Telegram, например @username.';
       return;
     }
     errEl.textContent = '';
@@ -791,7 +802,7 @@
     const body = {
       name, phone, email,
       address: `${delivery}${address ? ': ' + address : ''}`,
-      comment: `${comment || '—'}${activePromo ? '\nПромокод: ' + activePromo.code + ' (−' + activePromo.discount + '%)' : ''}${loyaltyRedeem > 0 ? '\nСписано баллов PHI-клуба: ' + loyaltyRedeem : ''}`,
+      comment: `Связаться: ${contactMethod}${contactMethod === 'Telegram' ? ' (' + telegramUsername + ')' : ''}\nКомментарий: ${comment || '—'}${activePromo ? '\nПромокод: ' + activePromo.code + ' (−' + activePromo.discount + '%)' : ''}${loyaltyRedeem > 0 ? '\nСписано баллов PHI-клуба: ' + loyaltyRedeem : ''}`,
       total: `${new Intl.NumberFormat('ru-RU').format(total)} ₽`,
       items: itemsText + deliveryLine,
       loyalty_email:  loyaltyEmail,
@@ -858,23 +869,6 @@
       renderCart();
     });
   });
-
-  // Переключение вкладок оплаты
-  (function () {
-    const tabQr   = document.getElementById('tab-qr');
-    const tabBank = document.getElementById('tab-bank');
-    const panelQr   = document.getElementById('pay-panel-qr');
-    const panelBank = document.getElementById('pay-panel-bank');
-    if (!tabQr) return;
-    tabQr.addEventListener('click', () => {
-      tabQr.classList.add('active'); tabBank.classList.remove('active');
-      panelQr.style.display = ''; panelBank.style.display = 'none';
-    });
-    tabBank.addEventListener('click', () => {
-      tabBank.classList.add('active'); tabQr.classList.remove('active');
-      panelBank.style.display = ''; panelQr.style.display = 'none';
-    });
-  })();
 
   // Consent checkbox
   (function () {
