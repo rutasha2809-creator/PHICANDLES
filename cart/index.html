@@ -522,6 +522,36 @@
     }
   }
 
+  // Личный кабинет сохраняет email участника в этом браузере.
+  async function fillAccountDetails() {
+    let email;
+    try { email = localStorage.getItem('phi-loyalty-email'); } catch { return; }
+    if (!email) return;
+
+    const emailField = document.getElementById('f-email');
+    const nameField = document.getElementById('f-name');
+    if (emailField.value) return;
+    emailField.value = email;
+    document.getElementById('loyalty-email-input').value = email;
+
+    try {
+      const response = await fetch(LOYALTY_API + '?action=get_member', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await response.json();
+      const member = data.member || data;
+      if (data.ok && emailField.value.trim().toLowerCase() === email.toLowerCase() && !nameField.value) {
+        nameField.value = member.name || '';
+      }
+    } catch (e) {
+      // Форму можно заполнить вручную, если сервис временно недоступен.
+    }
+    if (emailField.value.trim().toLowerCase() === email.toLowerCase()) checkLoyalty(email);
+  }
+  fillAccountDetails();
+
   // Ручная проверка по кнопке (запасной вариант)
   document.getElementById('loyalty-check-btn').addEventListener('click', async () => {
     const email = document.getElementById('loyalty-email-input').value.trim();
