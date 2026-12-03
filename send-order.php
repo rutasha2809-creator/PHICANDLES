@@ -54,6 +54,44 @@ function saveOrderToDB($orderNumber, $name, $phone, $email, $address, $comment, 
     }
 }
 
+function notifyOrderGroup($orderNumber, $data) {
+    if (!defined('TELEGRAM_ORDER_BOT_TOKEN') || !defined('TELEGRAM_ORDER_CHAT_ID')
+        || !TELEGRAM_ORDER_BOT_TOKEN || !TELEGRAM_ORDER_CHAT_ID) {
+        return;
+    }
+
+    try {
+        $items = (string) ($data['items'] ?? '');
+        $text = "Новый заказ PHICANDLES\nОжидает согласования и оплаты\n№ " . mb_substr($orderNumber, 0, 100)
+              . "\nИтого: " . mb_substr((string) ($data['total'] ?? ''), 0, 100)
+              . "\n\nИмя: " . mb_substr((string) ($data['name'] ?? ''), 0, 200)
+              . "\nТелефон: " . mb_substr((string) ($data['phone'] ?? ''), 0, 100)
+              . "\nEmail: " . mb_substr((string) ($data['email'] ?? ''), 0, 200)
+              . "\nДоставка: " . mb_substr((string) ($data['address'] ?? ''), 0, 600)
+              . "\nКомментарий: " . mb_substr((string) ($data['comment'] ?? ''), 0, 600)
+              . "\n\nСостав заказа:\n"
+              . (mb_strlen($items) > 1750
+                  ? mb_substr($items, 0, 1750) . "\nПолный состав заказа в письме."
+                  : $items);
+        $ch = curl_init('https://api.telegram.org/bot' . TELEGRAM_ORDER_BOT_TOKEN . '/sendMessage');
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => http_build_query(['chat_id' => TELEGRAM_ORDER_CHAT_ID, 'text' => $text]),
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 2,
+            CURLOPT_TIMEOUT => 4,
+        ]);
+        $result = json_decode((string) curl_exec($ch), true);
+        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        if (empty($result['ok'])) {
+            error_log('Telegram order notification failed (HTTP ' . $status . ')');
+        }
+    } catch (Throwable $e) {
+        error_log('Telegram order notification unavailable');
+    }
+}
+
 $orderNumber = $data['orderNumber'] ?? ('ORD-' . date('Ymd') . '-' . rand(1000, 9999));
 
 // Сохраняем в базу
@@ -87,6 +125,7 @@ try {
                    . "Итого: {$total}";
 
     $mail->send();
+    notifyOrderGroup($orderNumber, $data);
 
     // Письмо клиенту с подтверждением заказа
     if ($email) {
@@ -106,7 +145,8 @@ try {
 
             $mailClient->Subject = 'Заказ ' . $orderNumber . ' — PHICANDLES';
             $mailClient->Body    = "Здравствуйте, {$name}!\n\n"
-                                 . "Ваш заказ успешно принят. Мы свяжемся с вами в ближайшее время.\n\n"
+                                 . "Ваш заказ успешно принят. Мы свяжемся с вами, чтобы согласовать состав, доставку и итоговую сумму.\n\n"
+                                 . "После согласования необходимо внести предоплату 100%. Мы отправим инструкции по оплате и подтвердим её получение.\n\n"
                                  . "Номер заказа: {$orderNumber}\n\n"
                                  . "Состав заказа:\n{$items}\n\n"
                                  . "Итого: {$total}\n\n"
